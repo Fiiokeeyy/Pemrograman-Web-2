@@ -1,0 +1,20 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs & Cache
+*.log
+*.cache
+
+# Environment files
+.env
+.env.local
+.env.backup
+.env.production
+
+# Node & Composer dependencies (jika ada di folder mana pun)
+vendor/
+node_modules/
