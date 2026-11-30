@@ -133,4 +133,29 @@ class PerpustakaanTest extends TestCase
         $response->assertSee('Halaman Pustaka Tidak Ditemukan');
         $response->assertSee('Koleksi atau Halaman Tidak Ditemukan');
     }
+
+    /**
+     * Pengujian 7: Halaman Laporan Koleksi Buku (Modul 17) dapat diakses dan difilter.
+     */
+    public function test_halaman_laporan_perpus_dan_export_berfungsi(): void
+    {
+        Buku::create([
+            'kode_buku'  => 'BK-RPT-01',
+            'judul_buku' => 'Buku Uji Laporan PDF',
+            'penulis'    => 'Tim Penguji',
+            'stok'       => 12
+        ]);
+
+        $resIndex = $this->get('/perpus/laporan?status=Tersedia');
+        $resIndex->assertStatus(200);
+        $resIndex->assertSee('BK-RPT-01');
+
+        $resPdf = $this->get('/perpus/laporan/pdf?status=Tersedia&mode=stream');
+        $resPdf->assertStatus(200);
+        $this->assertStringContainsString('application/pdf', $resPdf->headers->get('Content-Type'));
+
+        $resCsv = $this->get('/perpus/laporan/excel?status=Tersedia');
+        $resCsv->assertStatus(200);
+        $this->assertStringContainsString('text/csv', $resCsv->headers->get('Content-Type'));
+    }
 }

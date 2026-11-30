@@ -476,6 +476,26 @@
                     <a href="{{ url('/uji-nilai') }}" class="btn-open">Buka Uji Nilai &rarr;</a>
                 </div>
             </div>
+
+            <!-- Modul 17 Latihan -->
+            <div class="portal-card">
+                <div class="card-top">
+                    <span class="card-tag tag-blue">Pertemuan 17</span>
+                    <div class="card-title">Laporan Kas PDF, Excel &amp; Print</div>
+                    <div class="card-desc">
+                        Laporan keuangan kas HIMATIF dengan filter kategori, export PDF resmi (DomPDF), Excel CSV (UTF-8 BOM), dan cetak langsung.
+                    </div>
+                    <div class="links-list">
+                        <a href="{{ url('/laporan') }}" class="link-item"><span>Laporan Kas Himpunan</span> <code>/laporan</code></a>
+                        <a href="{{ url('/laporan/pdf?kategori=Semua&mode=stream') }}" target="_blank" class="link-item"><span>Preview PDF DomPDF</span> <code>/laporan/pdf</code></a>
+                        <a href="{{ url('/laporan/excel?kategori=Semua') }}" class="link-item"><span>Download Excel (CSV)</span> <code>/laporan/excel</code></a>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span style="font-size: 12px; color: var(--text-muted);">DomPDF &amp; CSV BOM</span>
+                    <a href="{{ url('/laporan') }}" class="btn-open">Buka Laporan &rarr;</a>
+                </div>
+            </div>
         </div>
     </div>
 </body>

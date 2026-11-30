@@ -15,7 +15,7 @@
     </style>
 </head>
 <body>
-    @include('partials.latihan_nav', ['modulAktif' => '16', 'nextUrl' => '/', 'nextLabel' => 'Kembali ke Portal Utama'])
+    @include('partials.latihan_nav', ['modulAktif' => '16', 'nextUrl' => '/laporan', 'nextLabel' => 'Lanjut ke Modul 17: Laporan PDF & Excel'])
     <div class="container">
         <h2>Panel Simulasi Error Handling &amp; Debugging</h2>
         <p>Silakan pilih skenario pengujian pada daftar mahasiswa di bawah ini:</p>

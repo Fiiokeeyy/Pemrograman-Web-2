@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MataKuliahController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\NilaiAkademikController;
+use App\Http\Controllers\LaporanController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -177,6 +178,15 @@ Route::get('/client-mahasiswa', function () {
 Route::prefix('uji-nilai')->group(function () {
     Route::get('/', [NilaiAkademikController::class, 'index']);
     Route::get('/hitung/{nim}', [NilaiAkademikController::class, 'hitungIp']);
+});
+
+// ==========================================
+// PRAKTIK MODUL 17: LAPORAN PDF, EXCEL (CSV) & CETAK WEB
+// ==========================================
+Route::prefix('laporan')->group(function () {
+    Route::get('/', [LaporanController::class, 'index']);
+    Route::get('/pdf', [LaporanController::class, 'exportPdf']);
+    Route::get('/excel', [LaporanController::class, 'exportExcel']);
 });
 
 // Route Fallback (Custom Error 404 Page)

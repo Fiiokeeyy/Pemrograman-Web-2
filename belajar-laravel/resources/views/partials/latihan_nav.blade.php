@@ -111,6 +111,10 @@
         <a href="{{ url('/uji-nilai') }}" class="nav-step-pill {{ ($modulAktif ?? '') == '16' ? 'active' : '' }}">
             M16: Testing & IPK
         </a>
+        <span class="nav-step-sep">&rarr;</span>
+        <a href="{{ url('/laporan') }}" class="nav-step-pill {{ ($modulAktif ?? '') == '17' ? 'active' : '' }}">
+            M17: Laporan PDF & Excel
+        </a>
     </div>
 
     @if(!empty($nextUrl))

@@ -698,6 +698,9 @@
                 <span>E-Perpustakaan</span>
             </a>
             <div class="nav-actions">
+                <a href="{{ url('/perpus/laporan') }}" class="btn-nav">
+                    &#128196; Laporan &amp; Export
+                </a>
                 <button type="button" class="btn-nav" onclick="bukaModalQA()">
                     &#128030; Laporan Pengujian Modul 16
                 </button>

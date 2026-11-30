@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PerpusAuthController;
+use App\Http\Controllers\PerpusLaporanController;
 
 // Redirect halaman utama ke login perpustakaan
 Route::get('/', function () {
@@ -52,6 +53,13 @@ Route::prefix('perpus')->group(function () {
     // 6. Halaman Web Client Konsumen RESTful API Katalog Buku (Modul 15)
     Route::get('/katalog-api', function () {
         return view('perpus_katalog_api');
+    });
+
+    // 7. Halaman Laporan & Export PDF/Excel Koleksi Buku (Modul 17)
+    Route::prefix('laporan')->group(function () {
+        Route::get('/', [PerpusLaporanController::class, 'index']);
+        Route::get('/pdf', [PerpusLaporanController::class, 'exportPdf']);
+        Route::get('/excel', [PerpusLaporanController::class, 'exportExcel']);
     });
 });
 
